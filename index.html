@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matilde Viotti — Abogada & Asesora de Seguros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Tenor+Sans&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ===== VARIABLES ===== */
+:root {
+  --petrol-dk:   #071f1b;
+  --petrol:      #0d3d35;
+  --petrol-mid:  #155447;
+  --petrol-lt:   #1d6b5a;
+  --petrol-pale: #e8f0ee;
+  --cream:       #f5f0e8;
+  --cream-dk:    #e8e0d0;
+  --gold:        #c8b87a;
+  --gold-lt:     #ddd09e;
+  --gold-dk:     #a8965a;
+  --white:       #ffffff;
+  --text-body:   #2a2a2a;
+  --text-muted:  #5a6a65;
+  --border:      rgba(200,184,122,0.18);
+  --border-lt:   rgba(200,184,122,0.10);
+  --grad:        linear-gradient(135deg, var(--petrol-dk) 0%, var(--petrol) 60%, var(--petrol-mid) 100%);
+  --grad-h:      linear-gradient(135deg, var(--petrol-mid) 0%, var(--petrol-lt) 100%);
+  --grad-gold:   linear-gradient(135deg, var(--gold-dk) 0%, var(--gold) 60%, var(--gold-lt) 100%);
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; color: var(--text-body); background: var(--white); overflow-x: hidden; }
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+
+/* ===== UTILIDADES ===== */
+.eyebrow {
+  font-family: 'Tenor Sans', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+.section-title em { font-style: italic; color: var(--gold); }
+.section-desc {
+  font-size: 0.97rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+  max-width: 560px;
+}
+
+/* ===== REVEAL ===== */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left { opacity: 0; transform: translateX(-28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+/* ===== HEADER ===== */
+#header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+  padding: 1.8rem 5%;
+  display: flex; align-items: center; justify-content: center; gap: 3rem;
+  transition: background 0.4s, box-shadow 0.4s;
+}
+#header.scrolled {
+  background: var(--petrol-dk);
+  box-shadow: 0 2px 24px rgba(0,0,0,0.25);
+}
+.h-logo img { height: 62px; transition: opacity 0.3s; }
+.h-logo img:hover { opacity: 0.8; }
+.h-nav { display: flex; align-items: center; gap: 2.4rem; }
+.h-nav a {
+  font-family: 'Tenor Sans', sans-serif;
+  font-size: 0.70rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  transition: color 0.3s;
+}
+.h-nav a:hover { color: var(--gold); }
+.h-nav-cta {
+  font-family: 'Tenor Sans', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: var(--grad-gold);
+  color: var(--petrol-dk) !important;
+  font-weight: 600;
+  padding: 0.6rem 1.4rem;
+  transition: opacity 0.3s, transform 0.3s;
+}
+.h-nav-cta:hover { opacity: 0.85; transform: translateY(-1px); }
+
+/* HAMBURGER */
+#menu-toggle {
+  display: none;
+  background: none; border: none; cursor: pointer;
+  width: 40px; height: 40px;
+  flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+  position: fixed; top: 1.6rem; right: 5%; z-index: 10001;
+}
+#menu-toggle span {
+  display: block; width: 24px; height: 1.5px;
+  background: #ffffff;
+  transition: transform 0.35s, opacity 0.35s;
+  transform-origin: center;
+  border-radius: 0;
+}
+#menu-toggle.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+#menu-toggle.open span:nth-child(2) { opacity: 0; }
+#menu-toggle.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* MOBILE NAV */
+#mobile-nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  background: var(--petrol-dk);
+  border-bottom: 2px solid var(--gold);
+  padding: 100px 8% 2.5rem;
+  display: flex; flex-direction: column; gap: 0;
+  z-index: 10000;
+  transform: translateY(-110%);
+  transition: transform 0.38s cubic-bezier(0.4,0,0.2,1);
+}
+#mobile-nav.open { transform: translateY(0); }
+#mobile-nav a {
+  font-family: 'Tenor Sans', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(200,184,122,0.12);
+  transition: color 0.3s;
+}
+#mobile-nav a:hover { color: var(--gold); }
+#mobile-nav .mn-cta {
+  margin-top: 1.5rem;
+  border: none;
+  background: var(--grad-gold);
+  color: var(--petrol-dk);
+  font-weight: 600;
+  text-align: center;
+  padding: 0.9rem;
+  letter-spacing: 0.18em;
+}
+#overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(7,31,27,0.6); z-index: 9999;
+}
+#overlay.open { display: block; }
+
+/* ===== HERO ===== */
+#hero {
+  min-height: 100vh;
+  background: var(--petrol-dk);
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding: 120px 5% 80px;
+}
+.hero-bg-img {
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1575505586569-646b2ca898fc?w=1800&q=80');
+  background-size: cover; background-position: center top;
+  filter: grayscale(0.5) brightness(0.18);
+  pointer-events: none;
+}
+.hero-green-tint {
+  position: absolute; inset: 0;
+  background: rgba(5, 28, 22, 0.65);
+  pointer-events: none;
+}
+.hero-pattern {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(200,184,122,0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+  pointer-events: none;
+}
+.hero-vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, transparent 20%, rgba(7,31,27,0.75) 100%);
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1200px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: center;
+  position: relative; z-index: 1;
+}
+.hero-left { display: flex; flex-direction: column; gap: 1.8rem; }
+.hero-eyebrow { color: var(--gold); }
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.52rem, 4.95vw, 4.05rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--white);
+  letter-spacing: -0.01em;
+}
+.hero-title strong {
+  font-weight: 600;
+  display: block;
+  background: var(--grad-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.65);
+  max-width: 440px;
+}
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-gold {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.9rem 2rem;
+  background: var(--grad-gold);
+  color: var(--petrol-dk);
+  font-family: 'Tenor Sans', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,184,122,0.3); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.9rem 2rem;
+  border: 1px solid rgba(200,184,122,0.45);
+  color: var(--gold);
+  font-family: 'Tenor Sans', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: background 0.3s, color 0.3s;
+}
+.btn-ghost:hover { background: rgba(200,184,122,0.08); }
+.hero-badges {
+  display: flex; gap: 2rem; padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.hero-badge-item { display: flex; flex-direction: column; gap: 0.2rem; }
+.hb-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 600;
+  background: var(--grad-gold);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  line-height: 1;
+}
+.hb-label {
+  font-size: 0.72rem; color: rgba(255,255,255,0.45);
+  font-family: 'Tenor Sans', sans-serif;
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.hero-right {
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.hero-logo-wrap {
+  position: relative; width: 320px; height: 320px;
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-logo-ring {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 1px solid var(--border);
+  animation: rotate-ring 18s linear infinite;
+}
+.hero-logo-ring::before {
+  content: '';
+  position: absolute; top: -4px; left: 50%; transform: translateX(-50%);
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--gold);
+}
+@keyframes rotate-ring { to { transform: rotate(360deg); } }
+.hero-logo-inner {
+  position: relative; z-index: 1;
+  width: 220px; height: 220px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(200,184,122,0.2);
+}
+.hero-logo-inner img { width: 160px; filter: brightness(0) invert(1); }
+.hero-logo-deco {
+  position: absolute; width: 260px; height: 260px; border-radius: 50%;
+  border: 1px dashed rgba(200,184,122,0.15);
+  animation: rotate-ring 28s linear infinite reverse;
+}
+
+/* ===== TICKER ===== */
+#ticker {
+  background: var(--gold);
+  overflow: hidden; padding: 0.85rem 0;
+  position: relative;
+}
+.ticker-track {
+  display: flex; gap: 0;
+  animation: ticker-scroll 30s linear infinite;
+  width: max-content;
+}
+.ticker-item {
+  font-family: 'Tenor Sans', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--petrol-dk);
+  white-space: nowrap;
+  padding: 0 2.5rem;
+  display: flex; align-items: center; gap: 2.5rem;
+}
+.ticker-item::after {
+  content: '◆';
+  font-size: 0.45rem;
+  opacity: 0.6;
+}
+@keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ===== FIRMA ===== */
+#firma {
+  background: var(--cream);
+  padding: 110px 5%;
+  position: relative; overflow: hidden;
+}
+.firma-pattern {
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(
+    -45deg, transparent, transparent 40px,
+    rgba(13,61,53,0.03) 40px, rgba(13,61,53,0.03) 41px
+  );
+}
+.firma-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1.1fr;
+  gap: 6rem; align-items: center;
+  position: relative; z-index: 1;
+}
+.firma-left { display: flex; flex-direction: column; gap: 1.5rem; }
+.firma-title { color: var(--petrol); }
+.firma-title em { color: var(--gold-dk); }
+.firma-body { color: var(--text-muted); }
+.firma-quote {
+  padding: 1.8rem;
+  border-left: 3px solid var(--gold);
+  background: rgba(13,61,53,0.04);
+}
+.firma-quote p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--petrol);
+  line-height: 1.6;
+}
+.firma-quote cite {
+  display: block; margin-top: 0.8rem;
+  font-family: 'Tenor Sans', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-dk);
+  font-style: normal;
+}
+.firma-right { display: flex; flex-direction: column; gap: 1.5rem; }
+.firma-card {
+  padding: 1.5rem 1.8rem;
+  border: 1px solid var(--border);
+  background: var(--white);
+  display: flex; gap: 1.2rem; align-items: flex-start;
+  transition: box-shadow 0.3s, transform 0.3s;
+  position: relative; overflow: hidden;
+}
+.firma-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--grad-gold);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.35s ease;
+}
+.firma-card:hover::before { transform: scaleX(1); }
+.firma-card:hover { box-shadow: 0 8px 32px rgba(13,61,53,0.08); transform: translateY(-2px); }
+.fc-icon {
+  width: 44px; height: 44px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--grad);
+  color: var(--gold);
+  font-size: 1rem;
+}
+.fc-body h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-weight: 600;
+  color: var(--petrol); margin-bottom: 0.3rem;
+}
+.fc-body p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.65; }
+
+/* ===== WORDFLIP ===== */
+#wordflip {
+  background: var(--petrol-dk);
+  padding: 90px 5%;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.wf-bg-line {
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg, transparent, transparent 100px,
+    rgba(200,184,122,0.04) 100px, rgba(200,184,122,0.04) 101px
+  );
+}
+.wf-inner { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+.wf-label {
+  font-family: 'Tenor Sans', sans-serif;
+  font-size: 0.68rem; letter-spacing: 0.38em; text-transform: uppercase;
+  color: rgba(200,184,122,0.55);
+  margin-bottom: 1.5rem;
+}
+.wf-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 300; color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+.wf-flip-wrap {
+  display: inline-block;
+  min-width: 320px; text-align: center;
+}
+.wf-word {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 600; font-style: italic;
+  background: var(--grad-gold);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  display: none;
+  animation: wordIn 0.5s ease forwards;
+}
+.wf-word.active { display: block; }
+@keyframes wordIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.wf-sub {
+  margin-top: 1.5rem;
+  font-size: 0.95rem; color: rgba(255,255,255,0.45); line-height: 1.7;
+}
+
+/* ===== AREAS ===== */
+#areas {
+  background: var(--petrol-dk);
+  padding: 110px 5%;
+  position: relative; overflow: hidden;
+}
+.areas-bg-img {
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=1800&q=80');
+  background-size: cover; background-position: center;
+  filter: grayscale(0.6) brightness(0.22);
+}
+.areas-overlay {
+  position: absolute; inset: 0;
+  background: rgba(7,31,27,0.72);
+}
+.areas-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+.areas-head { text-align: center; margin-bottom: 3.5rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.areas-head .section-title { color: var(--white); }
+.areas-head .section-desc { text-align: center; color: rgba(255,255,255,0.55); }
+.areas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(200,184,122,0.15);
+}
+.area-card {
+  background: rgba(7,31,27,0.75);
+  padding: 2.5rem 2rem;
+  display: flex; flex-direction: column; gap: 1rem;
+  position: relative; overflow: hidden;
+  transition: background 0.35s;
+  backdrop-filter: blur(4px);
+}
+.area-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--grad-gold);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.area-card:hover::after { transform: scaleX(1); }
+.area-card:hover { background: rgba(21,84,71,0.6); }
+.area-icon {
+  width: 52px; height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(200,184,122,0.12); border: 1px solid var(--border);
+  color: var(--gold); font-size: 1.2rem;
+}
+.area-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 600; color: var(--white);
+}
+.area-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.area-card ul li {
+  font-size: 0.87rem; color: rgba(255,255,255,0.6);
+  padding-left: 1rem; position: relative;
+}
+.area-card ul li::before {
+  content: '—'; position: absolute; left: 0;
+  color: var(--gold-dk); font-size: 0.7rem;
+  top: 0.1em;
+}
+
+/* ===== STATS ===== */
+#stats {
+  background: var(--grad);
+  padding: 90px 5%;
+  position: relative; overflow: hidden;
+}
+.stats-pattern {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(200,184,122,0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.stats-inner {
+  max-width: 1000px; margin: 0 auto;
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0; border: 1px solid var(--border);
+}
+.stat-item {
+  padding: 2.8rem 1.5rem;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem; font-weight: 600;
+  background: var(--grad-gold);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  line-height: 1;
+}
+.stat-label {
+  font-family: 'Tenor Sans', sans-serif;
+  font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-top: 0.6rem;
+}
+
+/* ===== PROCESO ===== */
+#proceso {
+  background: var(--cream);
+  padding: 110px 5%;
+  position: relative; overflow: hidden;
+}
+.proceso-deco {
+  position: absolute; right: -8%; top: 50%; transform: translateY(-50%);
+  width: 500px; height: 500px; border-radius: 50%;
+  border: 1px solid rgba(13,61,53,0.07);
+  pointer-events: none;
+}
+.proceso-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+.proceso-head { margin-bottom: 4rem; display: flex; flex-direction: column; gap: 1rem; align-items: center; text-align: center; }
+.proceso-head .section-title { color: var(--petrol); }
+.proceso-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0; position: relative;
+}
+.proceso-grid::before {
+  content: '';
+  position: absolute; top: 26px; left: 5%; right: 5%; height: 1px;
+  background: linear-gradient(90deg, var(--gold-dk), var(--gold), var(--gold-dk));
+  z-index: 0;
+}
+.paso {
+  display: flex; flex-direction: column; gap: 1.2rem;
+  padding: 0 1.5rem;
+  position: relative; z-index: 1;
+}
+.paso-num-wrap {
+  display: flex; justify-content: center;
+}
+.paso-num {
+  width: 52px; height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--cream);
+  border: 1px solid var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 600; color: var(--petrol);
+}
+.paso h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem; font-weight: 600; color: var(--petrol);
+  text-align: center;
+}
+.paso p { font-size: 0.88rem; color: var(--text-muted); text-align: center; line-height: 1.65; }
+
+/* ===== CTA ===== */
+#cta {
+  background: var(--petrol-dk);
+  padding: 110px 5%;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(200,184,122,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,184,122,0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.cta-vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 30%, var(--petrol-dk) 80%);
+}
+.cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 2rem; }
+.cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 300; color: var(--white); line-height: 1.2;
+}
+.cta-title em { font-style: italic; color: var(--gold); }
+.cta-sub { font-size: 0.96rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+.cta-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+
+/* ===== FAQ ===== */
+#faq {
+  background: var(--white);
+  padding: 110px 5%;
+}
+.faq-inner { max-width: 720px; margin: 0 auto; }
+.faq-head { text-align: center; margin-bottom: 3.5rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.faq-head .section-title { color: var(--petrol); }
+.faq-item { border-bottom: 1px solid rgba(13,61,53,0.1); }
+.faq-q {
+  width: 100%; background: none; border: none; cursor: pointer;
+  padding: 1.4rem 3rem 1.4rem 0;
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem; font-weight: 500; color: var(--petrol);
+  position: relative; transition: color 0.3s;
+}
+.faq-q:hover { color: var(--petrol-lt); }
+.faq-icon {
+  position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--petrol-pale); color: var(--petrol);
+  font-size: 1.1rem; line-height: 1;
+  transition: transform 0.35s, background 0.3s;
+}
+.faq-item.open .faq-icon { transform: translateY(-50%) rotate(45deg); background: var(--gold); color: var(--petrol-dk); }
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+}
+.faq-item.open .faq-a { max-height: 300px; padding-bottom: 1.4rem; }
+.faq-a p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.75; text-align: center; }
+
+/* ===== CONTACTO ===== */
+#contacto {
+  background: var(--petrol-pale);
+  padding: 110px 5%;
+  position: relative; overflow: hidden;
+}
+.contacto-bg-img {
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1575505586569-646b2ca898fc?w=1800&q=80');
+  background-size: cover; background-position: center;
+  opacity: 0.06; filter: grayscale(1);
+}
+.contacto-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.3fr 1fr;
+  gap: 5rem; align-items: center;
+  position: relative; z-index: 1;
+}
+.contacto-left { display: flex; flex-direction: column; gap: 1.5rem; }
+.contacto-left .section-title { color: var(--petrol); }
+.contacto-left .section-desc { color: var(--text-muted); }
+.c-form { display: flex; flex-direction: column; gap: 1rem; }
+.c-form input, .c-form textarea, .c-form select {
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  border: 1px solid rgba(13,61,53,0.2);
+  background: var(--white);
+  color: var(--text-body);
+  font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+  transition: border-color 0.3s;
+  outline: none;
+}
+.c-form input:focus, .c-form textarea:focus, .c-form select:focus { border-color: var(--gold-dk); }
+.c-form textarea { resize: vertical; min-height: 130px; }
+.c-select-wrap { position: relative; width: 100%; }
+.c-select-wrap select { appearance: none; -webkit-appearance: none; cursor: pointer; width: 100%; padding-right: 2.8rem; }
+.c-select-arrow {
+  position: absolute; right: 1rem; top: 50%; transform: translateY(-50%);
+  pointer-events: none; color: var(--petrol-mid);
+}
+.c-submit {
+  width: 100%; padding: 1rem;
+  background: var(--grad); color: var(--gold);
+  border: none; cursor: pointer;
+  font-family: 'Tenor Sans', sans-serif;
+  font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+  transition: opacity 0.3s, transform 0.3s;
+}
+.c-submit:hover { opacity: 0.85; transform: translateY(-2px); }
+.contacto-right { display: flex; flex-direction: column; gap: 1.2rem; }
+.c-info-card {
+  display: flex; gap: 1.2rem; align-items: flex-start;
+  padding: 1.4rem 1.6rem;
+  background: var(--white);
+  border-left: 3px solid var(--gold);
+  transition: transform 0.3s;
+}
+.c-info-card:hover { transform: translateX(6px); }
+.c-info-icon {
+  width: 42px; height: 42px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--grad); color: var(--gold); font-size: 1rem;
+}
+.c-info-body h5 {
+  font-family: 'Tenor Sans', sans-serif;
+  font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--text-muted); margin-bottom: 0.3rem;
+}
+.c-info-body p { font-size: 0.92rem; color: var(--petrol); font-weight: 500; }
+
+/* ===== MAPA ===== */
+#mapa {
+  height: 360px; position: relative; overflow: hidden;
+}
+#mapa iframe {
+  width: 100%; height: 100%; border: none;
+  filter: grayscale(0.8);
+}
+.mapa-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, rgba(7,31,27,0.4) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* ===== FOOTER ===== */
+#footer {
+  background: var(--petrol-dk);
+  padding: 4rem 5% 2rem;
+  border-top: 1px solid var(--border);
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+}
+.footer-logo img { height: 50px; margin-bottom: 1rem; filter: brightness(0) invert(1); }
+.footer-desc { font-size: 0.87rem; color: rgba(255,255,255,0.4); line-height: 1.7; max-width: 300px; }
+.footer-col h6 {
+  font-family: 'Tenor Sans', sans-serif;
+  font-size: 0.65rem; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.2rem;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.footer-col ul li a {
+  font-size: 0.88rem; color: rgba(255,255,255,0.45);
+  transition: color 0.3s, transform 0.3s;
+  display: inline-block;
+}
+.footer-col ul li a:hover { color: var(--gold); transform: translateX(4px); }
+.footer-bottom {
+  max-width: 1200px; margin: 3rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(200,184,122,0.1);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+}
+.footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+.footer-bottom a { color: rgba(200,184,122,0.6); transition: color 0.3s; }
+.footer-bottom a:hover { color: var(--gold); }
+
+/* ===== WA FLOAT ===== */
+#wa-float {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 800;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 0.8rem;
+}
+.wa-btn {
+  width: 54px; height: 54px; border-radius: 50%;
+  background: #25D366;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--white); font-size: 1.5rem;
+  box-shadow: 0 4px 16px rgba(37,211,102,0.35);
+  transition: transform 0.3s, opacity 0.3s, box-shadow 0.3s;
+  animation: wa-pulse 2.5s infinite;
+  opacity: 0; pointer-events: none;
+}
+.wa-btn.visible { opacity: 1; pointer-events: all; }
+.wa-btn:hover { transform: scale(1.1); animation: none; }
+@keyframes wa-pulse {
+  0%, 100% { box-shadow: 0 4px 16px rgba(37,211,102,0.35); }
+  50% { box-shadow: 0 4px 28px rgba(37,211,102,0.6); }
+}
+#back-top {
+  width: 54px; height: 54px; border-radius: 50%;
+  background: var(--petrol-mid);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold); font-size: 1rem;
+  cursor: pointer;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+  box-shadow: 0 4px 16px rgba(13,61,53,0.4);
+}
+#back-top.visible { opacity: 1; pointer-events: all; }
+#back-top:hover { transform: translateY(-3px); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .hero-right { display: none; }
+  .firma-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .areas-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  .stat-item:nth-child(2) { border-right: none; }
+  .stat-item:nth-child(3) { border-top: 1px solid var(--border); }
+  .proceso-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  .proceso-grid::before { display: none; }
+  .contacto-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .h-nav-cta { display: none; }
+}
+@media (max-width: 768px) {
+  .h-nav { display: none; }
+  .h-nav-cta { display: none; }
+  #menu-toggle { display: flex; }
+
+  /* SECCIONES: padding reducido */
+  #firma, #wordflip, #areas, #proceso, #cta, #faq, #contacto { padding: 70px 5%; }
+  #stats { padding: 70px 5%; }
+
+  /* HERO */
+  #hero { padding: 100px 5% 70px; text-align: center; }
+  .hero-left { align-items: center; }
+  .hero-sub { margin: 0 auto; }
+  .hero-actions { flex-direction: column; align-items: center; width: 100%; }
+  .btn-gold, .btn-ghost { width: 100%; justify-content: center; }
+  .hero-badges { justify-content: center; flex-wrap: wrap; gap: 1.5rem; }
+
+  /* FIRMA */
+  .firma-inner { text-align: center; }
+  .firma-left { align-items: center; }
+  .firma-quote { text-align: center; border-left: none; border-top: 3px solid var(--gold); padding: 1.5rem 1rem; }
+  .firma-card { flex-direction: column; align-items: center; text-align: center; }
+  .fc-body { text-align: center; }
+  .section-desc { margin: 0 auto; text-align: center; }
+
+  /* WORDFLIP */
+  .wf-flip-wrap { min-width: 0; width: 100%; }
+
+  /* AREAS */
+  .areas-grid { grid-template-columns: 1fr; }
+  .areas-head { text-align: center; }
+  .area-card { align-items: center; text-align: center; }
+  .area-card ul li { padding-left: 0; text-align: center; }
+  .area-card ul li::before { display: none; }
+
+  /* STATS */
+  .stats-inner { grid-template-columns: repeat(2, 1fr); border: none; gap: 1px; background: var(--border); }
+  .stat-item { border-right: none; }
+
+  /* PROCESO */
+  .proceso-grid { grid-template-columns: 1fr; }
+  .proceso-head { text-align: center; align-items: center; }
+
+  /* CTA */
+  .cta-actions { flex-direction: column; align-items: center; width: 100%; }
+
+  /* CONTACTO */
+  .contacto-left { align-items: center; text-align: center; }
+  .c-info-card { flex-direction: column; align-items: center; text-align: center; }
+  .c-info-card:hover { transform: none; }
+  .c-info-body { text-align: center; }
+
+  /* HEADER MOBILE */
+  #header { justify-content: center; gap: 0; }
+  .h-logo { margin: 0; }
+
+  /* MOBILE NAV: links centrados */
+  #mobile-nav a { text-align: center; }
+  #mobile-nav { align-items: center; }
+  .footer-inner { grid-template-columns: 1fr; text-align: center; }
+  .footer-logo { display: flex; flex-direction: column; align-items: center; }
+  .footer-desc { max-width: 100%; text-align: center; }
+  .footer-col ul { align-items: center; }
+  .footer-col ul li a { transform: none !important; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+@media (max-width: 500px) {
+  .stats-inner { grid-template-columns: 1fr; }
+  .hero-badges { flex-direction: column; align-items: center; }
+  .hero-badge-item { align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="h-logo">
+    <a href="#hero"><img src="./logo.png" alt="Matilde Viotti" style="filter:brightness(0) invert(1);"></a>
+  </div>
+  <nav class="h-nav">
+    <a href="#firma">El Estudio</a>
+    <a href="#areas">Áreas</a>
+    <a href="#proceso">Proceso</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contacto">Contacto</a>
+    <a href="https://wa.me/5493426305555" target="_blank" class="h-nav-cta">Consultar</a>
+  </nav>
+</header>
+
+<!-- HAMBURGER -->
+<button id="menu-toggle" aria-label="Menú"><span></span><span></span><span></span></button>
+<div id="overlay"></div>
+<nav id="mobile-nav">
+  <div style="text-align:center;padding:0 1rem 1.5rem;border-bottom:1px solid rgba(200,184,122,0.12);margin-bottom:0.5rem;">
+    <img src="./logo.png" alt="Matilde Viotti" style="height:44px;display:inline-block;filter:brightness(0) invert(1);">
+  </div>
+  <a href="#firma">El Estudio</a>
+  <a href="#areas">Áreas</a>
+  <a href="#proceso">Proceso</a>
+  <a href="#faq">Preguntas Frecuentes</a>
+  <a href="#contacto">Contacto</a>
+  <a href="https://wa.me/5493426305555" target="_blank" class="mn-cta">Consultar por WhatsApp</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-img"></div>
+  <div class="hero-green-tint"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-inner">
+    <div class="hero-left reveal-left">
+      <span class="eyebrow hero-eyebrow">Abogada &amp; Asesora de Seguros · Santa Fe</span>
+      <h1 class="hero-title">
+        Protegé tu patrimonio<br>
+        <strong>Con estrategia y respaldo legal.</strong>
+      </h1>
+      <p class="hero-sub">Asesoramiento jurídico integral combinado con planificación en seguros. Una sola profesional, una visión completa de tu seguridad patrimonial.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/5493426305555" target="_blank" class="btn-gold"><i class="fab fa-whatsapp"></i> Consulta sin cargo</a>
+        <a href="#areas" class="btn-ghost"><i class="fas fa-arrow-down"></i> Ver servicios</a>
+      </div>
+      <div class="hero-badges">
+        <div class="hero-badge-item">
+          <span class="hb-num"><span class="counter" data-target="15" data-suffix="+">0</span></span>
+          <span class="hb-label">Años de trayectoria</span>
+        </div>
+        <div class="hero-badge-item">
+          <span class="hb-num"><span class="counter" data-target="2" data-suffix=" servicios">0</span></span>
+          <span class="hb-label">Áreas integradas</span>
+        </div>
+        <div class="hero-badge-item">
+          <span class="hb-num"><span class="counter" data-target="100" data-suffix="%">0</span></span>
+          <span class="hb-label">Atención personalizada</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right reveal-right">
+      <div class="hero-logo-wrap">
+        <div class="hero-logo-ring"></div>
+        <div class="hero-logo-deco"></div>
+        <div class="hero-logo-inner">
+          <img src="./logotipo.png" alt="MV">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div id="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Derecho Bancario</span>
+    <span class="ticker-item">Sociedades Comerciales</span>
+    <span class="ticker-item">Seguros de Retiro</span>
+    <span class="ticker-item">Declaratoria de Herederos</span>
+    <span class="ticker-item">Quiebras</span>
+    <span class="ticker-item">Sucesorios</span>
+    <span class="ticker-item">Boleto de Compraventa</span>
+    <span class="ticker-item">Seguros de Vida</span>
+    <span class="ticker-item">Protección Patrimonial</span>
+    <span class="ticker-item">Derecho Bancario</span>
+    <span class="ticker-item">Sociedades Comerciales</span>
+    <span class="ticker-item">Seguros de Retiro</span>
+    <span class="ticker-item">Declaratoria de Herederos</span>
+    <span class="ticker-item">Quiebras</span>
+    <span class="ticker-item">Sucesorios</span>
+    <span class="ticker-item">Boleto de Compraventa</span>
+    <span class="ticker-item">Seguros de Vida</span>
+    <span class="ticker-item">Protección Patrimonial</span>
+  </div>
+</div>
+
+<!-- FIRMA -->
+<section id="firma">
+  <div class="firma-pattern"></div>
+  <div class="firma-inner">
+    <div class="firma-left reveal-left">
+      <span class="eyebrow">El Estudio</span>
+      <h2 class="section-title firma-title">Un servicio <em>integral</em> para quienes cuidan lo que construyeron.</h2>
+      <p class="section-desc firma-body">Soy Matilde Viotti, abogada y productora asesora de seguros en Santa Fe. Trabajo con personas y empresas que necesitan más que un trámite: necesitan una estrategia para proteger lo que les costó construir.</p>
+      <div class="firma-quote">
+        <p>"Mi objetivo es acompañarte con herramientas legales y financieras para que tu patrimonio esté resguardado, hoy y en el futuro."</p>
+        <cite>— Dra. Matilde Viotti</cite>
+      </div>
+    </div>
+    <div class="firma-right reveal-right">
+      <div class="firma-card">
+        <div class="fc-icon"><i class="fas fa-gavel"></i></div>
+        <div class="fc-body">
+          <h4>Respaldo jurídico sólido</h4>
+          <p>Más de 15 años ejerciendo el derecho en áreas de alta complejidad patrimonial, bancaria y societaria.</p>
+        </div>
+      </div>
+      <div class="firma-card">
+        <div class="fc-icon"><i class="fas fa-shield-alt"></i></div>
+        <div class="fc-body">
+          <h4>Productora asesora matriculada</h4>
+          <p>Habilitada para operar con las principales compañías del mercado asegurador argentino. Cobertura real, sin intermediarios innecesarios.</p>
+        </div>
+      </div>
+      <div class="firma-card">
+        <div class="fc-icon"><i class="fas fa-handshake"></i></div>
+        <div class="fc-body">
+          <h4>Visión 360° de tu situación</h4>
+          <p>La combinación de derecho y seguros permite anticipar riesgos que otros profesionales, por separado, no detectan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORDFLIP -->
+<section id="wordflip">
+  <div class="wf-bg-line"></div>
+  <div class="wf-inner reveal">
+    <p class="wf-label">Tu tranquilidad es nuestra prioridad</p>
+    <div class="wf-title">Tu patrimonio merece</div>
+    <div class="wf-flip-wrap">
+      <div class="wf-word active">protección legal.</div>
+      <div class="wf-word">planificación inteligente.</div>
+      <div class="wf-word">una asesora comprometida.</div>
+      <div class="wf-word">estrategia a largo plazo.</div>
+      <div class="wf-word">respaldo jurídico real.</div>
+    </div>
+    <p class="wf-sub">Cada decisión patrimonial tiene consecuencias jurídicas. Tomarlas con asesoramiento profesional marca la diferencia.</p>
+  </div>
+</section>
+
+<!-- AREAS -->
+<section id="areas">
+  <div class="areas-bg-img"></div>
+  <div class="areas-overlay"></div>
+  <div class="areas-inner">
+    <div class="areas-head reveal">
+      <span class="eyebrow">Servicios</span>
+      <h2 class="section-title" style="color:var(--petrol);">Áreas de <em>práctica</em></h2>
+      <p class="section-desc">Asesoramiento jurídico y en seguros con enfoque en la protección real de tu patrimonio personal y empresarial.</p>
+    </div>
+    <div class="areas-grid">
+      <div class="area-card reveal">
+        <div class="area-icon"><i class="fas fa-university"></i></div>
+        <h3>Derecho Bancario</h3>
+        <ul>
+          <li>Reclamos ante entidades financieras</li>
+          <li>Deudas y refinanciaciones</li>
+          <li>Litigios bancarios</li>
+        </ul>
+      </div>
+      <div class="area-card reveal">
+        <div class="area-icon"><i class="fas fa-building"></i></div>
+        <h3>Sociedades Comerciales</h3>
+        <ul>
+          <li>Constitución de sociedades</li>
+          <li>Modificaciones estatutarias</li>
+          <li>Asesoramiento empresarial</li>
+        </ul>
+      </div>
+      <div class="area-card reveal">
+        <div class="area-icon"><i class="fas fa-scroll"></i></div>
+        <h3>Sucesorios</h3>
+        <ul>
+          <li>Declaratoria de herederos</li>
+          <li>Partición de herencia</li>
+          <li>Testamentos</li>
+        </ul>
+      </div>
+      <div class="area-card reveal">
+        <div class="area-icon"><i class="fas fa-balance-scale-left"></i></div>
+        <h3>Quiebras y Concursos</h3>
+        <ul>
+          <li>Quiebras voluntarias y pedidas</li>
+          <li>Concurso preventivo</li>
+          <li>Verificación de créditos</li>
+        </ul>
+      </div>
+      <div class="area-card reveal">
+        <div class="area-icon"><i class="fas fa-file-contract"></i></div>
+        <h3>Contratos e Inmuebles</h3>
+        <ul>
+          <li>Boleto de compraventa</li>
+          <li>Cesión de derechos</li>
+          <li>Contratos comerciales</li>
+        </ul>
+      </div>
+      <div class="area-card reveal">
+        <div class="area-icon"><i class="fas fa-umbrella"></i></div>
+        <h3>Seguros</h3>
+        <ul>
+          <li>Planes de retiro y vida</li>
+          <li>Seguros de viaje y salud</li>
+          <li>Reclamos ante aseguradoras</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-pattern"></div>
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <div class="stat-num"><span class="counter" data-target="15" data-suffix="+">0</span></div>
+      <div class="stat-label">Años de ejercicio</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num"><span class="counter" data-target="6" data-suffix="">0</span></div>
+      <div class="stat-label">Áreas de práctica</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num"><span class="counter" data-target="2" data-suffix=" en 1">0</span></div>
+      <div class="stat-label">Servicios integrados</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num"><span class="counter" data-target="100" data-suffix="%">0</span></div>
+      <div class="stat-label">Atención directa</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso">
+  <div class="proceso-deco"></div>
+  <div class="proceso-inner">
+    <div class="proceso-head reveal">
+      <span class="eyebrow">Cómo trabajamos</span>
+      <h2 class="section-title" style="color:var(--petrol);">Desde la primera <em>consulta</em> hasta la resolución</h2>
+    </div>
+    <div class="proceso-grid">
+      <div class="paso reveal">
+        <div class="paso-num-wrap"><div class="paso-num">01</div></div>
+        <h4>Primera conversación</h4>
+        <p>Escuchamos tu situación, entendemos tus necesidades y evaluamos qué herramientas —legales y de seguros— se aplican a tu caso.</p>
+      </div>
+      <div class="paso reveal">
+        <div class="paso-num-wrap"><div class="paso-num">02</div></div>
+        <h4>Diagnóstico integral</h4>
+        <p>Analizamos tu situación desde ambos ángulos: jurídico y patrimonial. Identificamos riesgos que muchos profesionales pasan por alto.</p>
+      </div>
+      <div class="paso reveal">
+        <div class="paso-num-wrap"><div class="paso-num">03</div></div>
+        <h4>Estrategia a medida</h4>
+        <p>Diseñamos un plan de acción claro, con tiempos, costos y alternativas. Sin letra chica, sin sorpresas.</p>
+      </div>
+      <div class="paso reveal">
+        <div class="paso-num-wrap"><div class="paso-num">04</div></div>
+        <h4>Ejecución y seguimiento</h4>
+        <p>Gestionamos cada paso con comunicación fluida. Tu caso tiene un seguimiento activo desde el inicio hasta el resultado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-grid-bg"></div>
+  <div class="cta-vignette"></div>
+  <div class="cta-inner reveal">
+    <span class="eyebrow">Comenzá hoy</span>
+    <h2 class="cta-title">¿Querés proteger lo que <em>construiste</em>?</h2>
+    <p class="cta-sub">Una consulta a tiempo puede ahorrarte problemas que se acumulan por años. Hablemos sin compromiso.</p>
+    <div class="cta-actions">
+      <a href="https://wa.me/5493426305555" target="_blank" class="btn-gold"><i class="fab fa-whatsapp"></i> Consultar por WhatsApp</a>
+      <a href="#contacto" class="btn-ghost"><i class="fas fa-envelope"></i> Enviar un mensaje</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-inner">
+    <div class="faq-head reveal">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2 class="section-title" style="color:var(--petrol);">Lo que más <em>nos preguntan</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">¿Puedo consultar si todavía no sé si tengo un caso?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Sí. La primera conversación es exactamente para eso: entender tu situación y ayudarte a saber si hay algo que resolver. Sin presiones ni compromisos.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿En qué se diferencia contratar un seguro con vos vs. hacerlo solo?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Como productora asesora matriculada, no solo te ofrezco el producto: te explico exactamente qué cubre y qué no, y elijo junto a vos la compañía y plan más conveniente para tu perfil. Además, en caso de siniestro, te asisto en el reclamo.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Trabajan con casos en toda la provincia?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Sí. Atendemos casos en Santa Fe y en gran parte del interior provincial. Para consultas en otras jurisdicciones, evaluamos caso a caso.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Cuánto tiempo lleva un proceso sucesorio?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Depende de la complejidad y si hay conflictos entre herederos. Un sucesorio sin controversias puede resolverse en pocos meses. Te damos un estimado real desde el primer diagnóstico.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Cómo son los honorarios?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Los honorarios se acuerdan claramente antes de empezar. No hay costos sorpresa. En algunos casos (como seguros) el asesoramiento no tiene costo directo para vos.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contacto-bg-img"></div>
+  <div class="contacto-inner">
+    <div class="contacto-left reveal-left">
+      <span class="eyebrow">Contacto</span>
+      <h2 class="section-title">Hablemos de <em>tu situación</em></h2>
+      <p class="section-desc">Completá el formulario y me comunico a la brevedad. También podés escribirme directamente por WhatsApp.</p>
+      <form class="c-form" onsubmit="sendWA(event)">
+        <input type="text" id="cf-nombre" placeholder="Tu nombre completo" required>
+        <input type="tel" id="cf-tel" placeholder="Tu número de teléfono">
+        <div class="c-select-wrap">
+          <select id="cf-area">
+            <option value="" disabled selected>Área de consulta</option>
+            <option>Derecho Bancario</option>
+            <option>Sociedades Comerciales</option>
+            <option>Sucesorio / Herencia</option>
+            <option>Quiebras y Concursos</option>
+            <option>Contratos e Inmuebles</option>
+            <option>Seguros</option>
+            <option>Otra consulta</option>
+          </select>
+          <svg class="c-select-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 4.5L7 9.5L12 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+          </svg>
+        </div>
+        <textarea id="cf-msg" placeholder="Contame brevemente tu consulta..."></textarea>
+        <button type="submit" class="c-submit"><i class="fab fa-whatsapp"></i> &nbsp;Enviar por WhatsApp</button>
+      </form>
+    </div>
+    <div class="contacto-right reveal-right">
+      <div class="c-info-card">
+        <div class="c-info-icon"><i class="fab fa-whatsapp"></i></div>
+        <div class="c-info-body">
+          <h5>WhatsApp</h5>
+          <p><a href="https://wa.me/5493426305555" target="_blank" style="color:var(--petrol);">3426 30-5555</a></p>
+        </div>
+      </div>
+      <div class="c-info-card">
+        <div class="c-info-icon"><i class="fas fa-phone"></i></div>
+        <div class="c-info-body">
+          <h5>Teléfono fijo</h5>
+          <p>4691234</p>
+        </div>
+      </div>
+      <div class="c-info-card">
+        <div class="c-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="c-info-body">
+          <h5>Dirección</h5>
+          <p>Piedras 6030, Santa Fe</p>
+        </div>
+      </div>
+      <div class="c-info-card">
+        <div class="c-info-icon"><i class="fab fa-instagram"></i></div>
+        <div class="c-info-body">
+          <h5>Instagram</h5>
+          <p><a href="https://instagram.com/viotti.segurosyderecho" target="_blank" style="color:var(--petrol);">@viotti.segurosyderecho</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAPA -->
+<div id="mapa">
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3397.0!2d-60.7!3d-31.6!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zPiedras 6030, Santa Fe!5e0!3m2!1ses!2sar!4v1" allowfullscreen="" loading="lazy"></iframe>
+  <div class="mapa-overlay"></div>
+</div>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <img src="./logo.png" alt="Matilde Viotti">
+      <p class="footer-desc">Asesoramiento jurídico integral y seguros para la protección de tu patrimonio. Santa Fe, Argentina.</p>
+    </div>
+    <div class="footer-col">
+      <h6>Servicios</h6>
+      <ul>
+        <li><a href="#areas">Derecho Bancario</a></li>
+        <li><a href="#areas">Sucesorios</a></li>
+        <li><a href="#areas">Sociedades</a></li>
+        <li><a href="#areas">Quiebras</a></li>
+        <li><a href="#areas">Seguros</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h6>Contacto</h6>
+      <ul>
+        <li><a href="https://wa.me/5493426305555">WhatsApp</a></li>
+        <li><a href="https://instagram.com/viotti.segurosyderecho" target="_blank">Instagram</a></li>
+        <li><a href="#contacto">Formulario</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Matilde Viotti — Abogada &amp; Asesora de Seguros. Todos los derechos reservados.</p>
+    <p>Desarrollado por <a href="https://instagram.com/sageedev/" target="_blank">@sageeDev</a></p>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<div id="wa-float">
+  <div id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></div>
+  <a href="https://wa.me/5493426305555" target="_blank" class="wa-btn"><i class="fab fa-whatsapp"></i></a>
+</div>
+
+<script>
+/* HEADER SCROLL */
+const header = document.getElementById('header');
+const backTop = document.getElementById('back-top');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 60);
+  const show = window.scrollY > 400;
+  backTop.classList.toggle('visible', show);
+  document.querySelector('.wa-btn').classList.toggle('visible', show);
+});
+
+/* HAMBURGER */
+const toggle = document.getElementById('menu-toggle');
+const mobileNav = document.getElementById('mobile-nav');
+const overlay = document.getElementById('overlay');
+function closeMenu() {
+  toggle.classList.remove('open');
+  mobileNav.classList.remove('open');
+  overlay.classList.remove('open');
+}
+toggle.addEventListener('click', () => {
+  const isOpen = toggle.classList.toggle('open');
+  mobileNav.classList.toggle('open', isOpen);
+  overlay.classList.toggle('open', isOpen);
+});
+overlay.addEventListener('click', closeMenu);
+mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+
+/* REVEAL */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }});
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+/* COUNTERS */
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = parseInt(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    let start = 0;
+    const duration = 1800;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start = Math.min(start + step, target);
+      el.textContent = Math.floor(start) + suffix;
+      if (start >= target) clearInterval(timer);
+    }, 16);
+    counterObs.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter').forEach(el => counterObs.observe(el));
+
+/* WORDFLIP */
+const words = document.querySelectorAll('.wf-word');
+let wIdx = 0;
+setInterval(() => {
+  words[wIdx].classList.remove('active');
+  wIdx = (wIdx + 1) % words.length;
+  words[wIdx].classList.add('active');
+}, 2400);
+
+/* FAQ */
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+/* FORM WA */
+function sendWA(e) {
+  e.preventDefault();
+  const nombre = document.getElementById('cf-nombre').value;
+  const tel = document.getElementById('cf-tel').value;
+  const area = document.getElementById('cf-area').value || 'No especificada';
+  const msg = document.getElementById('cf-msg').value;
+  const text = `Hola Dra. Matilde Viotti, me contacto desde su web.\n\n*Nombre:* ${nombre}\n*Teléfono:* ${tel || 'No indicado'}\n*Área de consulta:* ${area}\n*Consulta:* ${msg}`;
+  window.open(`https://wa.me/5493426305555?text=${encodeURIComponent(text)}`, '_blank');
+}
+</script>
+</body>
+</html>
